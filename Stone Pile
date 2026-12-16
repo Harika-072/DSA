@@ -1,0 +1,44 @@
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+	public static void main (String[] args) throws java.lang.Exception
+	{
+		// your code goes here
+		BufferedReader br=new BufferedReader(new InputStreamReader(System.in));
+		StringBuilder sb=new StringBuilder();
+		String line=br.readLine();
+		//if the line is empty then return
+		if(line==null) return;
+		int t=Integer.parseInt(line.trim());
+		while(t-->0){
+		    int n=Integer.parseInt(br.readLine().trim());
+		    StringTokenizer st=new StringTokenizer(br.readLine());
+		    Deque<Integer> pile =new ArrayDeque<>();
+		    for(int i=0;i<n;i++){
+		        pile.addLast(Integer.parseInt(st.nextToken()));
+		    }
+		    int lastPlayer=1;
+		    boolean isAmanturn=true;
+		    while(pile.size()>1){
+		        if(isAmanturn){
+		            pile.addLast(pile.pollFirst());
+		            pile.pollFirst();
+		            lastPlayer=1;
+		        }else{
+		            pile.addLast(pile.pollFirst());
+		            pile.addLast(pile.pollFirst());
+		            pile.pollFirst();
+		            lastPlayer=0;
+		        }
+		        isAmanturn =!isAmanturn;
+		    }
+		    sb.append(lastPlayer).append(" ").append(pile.peekFirst()).append("\n");
+		    
+		}
+		System.out.println(sb.toString());
+
+	}
+}

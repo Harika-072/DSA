@@ -1,0 +1,12 @@
+import java.util.*;
+
+public class Solution {
+    public static int lengthAfterConcat(int n, String[] arr) {
+        //Write your code here...
+        int totallength=0;
+        for(int i=0;i<n;i++){
+            totallength+=arr[i].length();
+        }
+        return totallength;
+    }
+}

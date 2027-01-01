@@ -1,0 +1,16 @@
+import java.util.*;
+
+public class Solution {
+    public static void sumOfDiagonals(int[][] matrix, int n) {
+        //Write your code here...
+        int primarysum=0;
+        int secondarysum=0;
+        for(int i=0;i<n;i++){
+            primarysum+=matrix[i][i];
+            secondarysum+=matrix[i][n -1 -i];
+        }
+        System.out.println(primarysum + " " +secondarysum);
+        
+    }
+
+}
